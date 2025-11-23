@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPSSPP - Month 5 Journal & Summary</title>
+    <link rel="stylesheet" href="style.css"> 
+    
+    <style>
+        /* --- START OF MONTH-SPECIFIC STYLES --- */
+        
+        /* Layout for the Dual Projection Summary */
+        .summary-grid {
+            display: grid;
+            /* Default: Use 3 columns for results summary */
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        /* Special two-column layout for Parameters and Risk/Budget */
+        .summary-grid-2col {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .summary-card {
+            background-color: #151515;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--color-border);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            transition: transform 0.2s;
+        }
+        
+        .summary-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--color-accent-gold);
+        }
+
+        .summary-card h3 {
+            font-family: 'Oswald', sans-serif;
+            color: var(--color-accent-gold);
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            border-bottom: 2px solid var(--color-accent-green);
+            padding-bottom: 5px;
+        }
+
+        .summary-card p {
+            color: var(--color-text-light);
+            margin: 5px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .summary-card .result-label {
+            color: var(--color-subtle-text);
+            font-size: 0.9em;
+        }
+
+        .summary-card .result-value {
+            font-weight: 700;
+        }
+        
+        .summary-card .optimal-result {
+            color: var(--color-accent-green);
+        }
+        
+        .summary-card .conservative-result {
+            color: var(--color-accent-gold);
+        }
+
+        /* Budget list styles */
+        .budget-list {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 10px;
+        }
+
+        .budget-list li {
+            font-size: 0.9em;
+            color: #e0e0e0;
+            margin-bottom: 3px;
+        }
+
+        .budget-list li::before {
+            content: '•';
+            color: var(--color-accent-green);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+        
+        .budget-list .budget-cost {
+            font-weight: 600;
+            color: var(--color-text-light);
+            font-size: 0.9em;
+            display: inline;
+        }
+
+
+        /* Daily Journal Table Styles */
+        .journal-table {
+            min-width: 800px; /* Ensure table is wide enough to force scroll */
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.7);
+        }
+        .journal-table th, .journal-table td {
+            border: 1px solid #333;
+            padding: 10px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+        .journal-table th {
+            background-color: var(--color-accent-gold);
+            color: var(--color-dark-bg);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        .journal-table td {
+            background-color: #252525;
+            color: var(--color-text-light);
+        }
+        .journal-table tr:hover td {
+            background-color: #303030;
+        }
+        .journal-table .psych-score {
+            font-weight: bold;
+            color: var(--color-accent-green);
+        }
+        .journal-table .outcome-pl {
+            font-weight: bold;
+            color: var(--color-accent-gold);
+        }
+
+        /* Back Button Style */
+        .back-link {
+            text-decoration: none;
+            color: var(--color-accent-gold);
+            font-weight: bold;
+            font-size: 1em;
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 8px 15px;
+            border: 1px solid var(--color-accent-gold);
+            border-radius: 5px;
+            transition: all 0.2s;
+        }
+
+        .back-link:hover {
+            background-color: var(--color-accent-gold);
+            color: var(--color-dark-bg);
+            box-shadow: 0 0 10px rgba(255, 195, 0, 0.6);
+        }
+        
+        /* Table Responsive Wrapper (Crucial for mobile scrolling) */
+        .table-responsive {
+            overflow-x: auto; /* Allows horizontal scrolling */
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .summary-grid {
+                grid-template-columns: 1fr; /* Stack 3-col grid on mobile */
+            }
+            .summary-grid-2col {
+                grid-template-columns: 1fr; /* Stack 2-col grid (Parameters/Risk) on mobile */
+            }
+        }
+        /* --- END OF MONTH-SPECIFIC STYLES --- */
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="index.html" class="back-link">← Back to Blueprint Home</a>
+    
+    <h1>🗓️ MONTH 5 — CAPITAL ACCELERATION PHASE</h1>
+    <p class="subtitle">Model Summary: High-Cap Trading targets based on proven single-entry discipline.</p>
+
+    <h2><span class="icon-gear"></span> PARAMETERS & RISK</h2>
+    <div class="summary-grid-2col">
+        <div class="summary-card">
+            <h3>SESSION PARAMETERS</h3>
+            <p><span class="result-label">Starting Equity:</span> <span class="result-value">$64,000</span></p>
+            <p><span class="result-label">Target Profit per Session:</span> <span class="result-value">$300</span></p>
+            <p><span class="result-label">Trade Amount per Session:</span> <span class="result-value">$300</span></p>
+            <p><span class="result-label">Winning Margin Difference:</span> <span class="result-value">4</span></p>
+            <p><span class="result-label">Profit per Session (Optimal):</span> <span class="result-value optimal-result">$1,200</span></p>
+            <p><span class="result-label">Profit per Session (Conservative):</span> <span class="result-value conservative-result">$300</span></p>
+        </div>
+        <div class="summary-card">
+            <h3>RISK & BUDGET</h3>
+            <p><span class="result-label">Start-of-Month Risk:</span> <span class="result-value conservative-result">~0.47%</span></p>
+            <p><span class="result-label">End-of-Month Risk:</span> <span class="result-value optimal-result">~0.23%</span></p>
+            
+            <h4 style="color:var(--color-accent-gold); font-size: 1em; margin-top: 10px;">Budget Goals:</h4>
+            <ul class="budget-list">
+                <li>Allocation can be decided for lifestyle upgrades.</li>
+                <li>Focus on further reinvestment and asset diversification.</li>
+                <li>Goal is to maintain extremely low risk percentage.</li>
+            </ul>
+
+            <p style="margin-top: 15px;"><span class="result-label">Reinvestment Goal:</span> <span class="result-value optimal-result">Continues into Month 6</span></p>
+        </div>
+    </div>
+
+    <hr>
+    
+    <h2><span class="icon-rocket"></span> RESULTS SUMMARY</h2>
+    <div class="summary-grid">
+        <div class="summary-card">
+            <h3>DAILY RESULTS (2 sessions)</h3>
+            <p><span class="result-label">Optimal Profit:</span> <span class="result-value optimal-result">$2,400 / day</span></p>
+            <p><span class="result-label">Conservative Profit:</span> <span class="result-value conservative-result">$600 / day</span></p>
+        </div>
+        <div class="summary-card">
+            <h3>WEEKLY RESULTS (7 days)</h3>
+            <p><span class="result-label">Optimal Profit:</span> <span class="result-value optimal-result">$16,800 / week</span></p>
+            <p><span class="result-label">Conservative Profit:</span> <span class="result-value conservative-result">$4,200 / week</span></p>
+        </div>
+        <div class="summary-card">
+            <h3>MONTHLY RESULTS (28 days)</h3>
+            <p><span class="result-label">Optimal End-of-Month Equity:</span> <span class="result-value optimal-result">$131,200</span></p>
+            <p><span class="result-label">Conservative End-of-Month Equity:</span> <span class="result-value conservative-result">$80,800</span></p>
+        </div>
+    </div>
+
+    <h2 class="reflection-header"><span class="icon-brain"></span> MONTH 5 REFLECTION</h2>
+    <blockquote>
+        Continued focus on scaling session targets while maintaining **ultra-low risk exposure**. The core goal is capital acceleration fueled by disciplined single-entry sessions. Psychological stability is paramount at this equity level to ensure consistent execution.
+    </blockquote>
+
+    <hr>
+    
+    <h2>✍️ DAILY JOURNAL ENTRIES (P-SE-SB Log)</h2>
+    <div class="table-responsive">
+        <table class="journal-table">
+            <thead>
+                <tr>
+                    <th>Day</th>
+                    <th>Session</th>
+                    <th>Psychological Score (1-10)</th>
+                    <th>Pre-Trade State</th>
+                    <th>Single Entry Setup</th>
+                    <th>R:R</th>
+                    <th>Outcome (P/L)</th>
+                    <th>Sessional Reflection (SB)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>**Day 1**</td>
+                    <td>1</td>
+                    <td class="psych-score">9/10</td>
+                    <td>Calm and methodical. Respecting the $300 trade size.</td>
+                    <td>Breakout confirmation after consolidation at resistance.</td>
+                    <td>1:4</td>
+                    <td class="outcome-pl">+$300.00</td>
+                    <td>Goal achieved. No deviation from plan.</td>
+                </tr>
+                <tr>
+                    <td>**Day 1**</td>
+                    <td>2</td>
+                    <td class="psych-score">10/10</td>
+                    <td>Maximum focus. Treating the session as Day 1, not Month 5.</td>
+                    <td>Perfect bounce off the trendline and 50 EMA.</td>
+                    <td>1:4</td>
+                    <td class="outcome-pl">+$1,200.00</td>
+                    <td>Optimal win. Discipline is paying off. Risk is well managed.</td>
+                </tr>
+                </tbody>
+        </table>
+    </div>
+    
+</div>
+
+</body>
+</html>
